@@ -1,0 +1,9 @@
+pandas
+numpy
+requests
+entsoe-py
+python-dotenv
+pyarrow
+pulp
+plotly
+streamlit
