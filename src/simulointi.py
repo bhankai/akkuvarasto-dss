@@ -155,9 +155,8 @@ df.to_csv("../data/tulokset/vuositulot.csv", index=False)
 pd.concat(parametrit_df, ignore_index=True).to_csv("../data/tulokset/ajojen_parametrit.csv", index=False)
 
 print("Tasokertoimet:", {v: round(float(k), 2) for v, k in zip(HISTORIA, tasokerroin)})
-netto = df.assign(netto=df["tulo_eur"] - df["kuluminen_eur"])
-yhteensa = netto.groupby(["skenaario", "strategia", "ajo"])["netto"].sum() / 1e6
+yhteensa = df.groupby(["skenaario", "strategia", "ajo"])["tulo_eur"].sum() / 1e6
 tiivistelma = yhteensa.groupby(["skenaario", "strategia"]).describe(percentiles=[0.05, 0.5, 0.95])
-print("\n15 vuoden nettotulot yhteensä, M€ (ennen investointia ja diskonttausta)")
+print("\n15 vuoden markkinatulot yhteensä, M€ (ennen investointia, kapasiteetin heikkenemistä ja diskonttausta)")
 print(tiivistelma[["mean", "5%", "50%", "95%"]].round(1).to_string())
 print(f"\nRivejä {len(df)}")

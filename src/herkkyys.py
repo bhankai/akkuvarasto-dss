@@ -24,8 +24,8 @@ pilkku = FuncFormatter(lambda x, _: f"{x:.1f}".replace(".", ","))
 
 tulot = pd.read_csv(TULOKSET / "vuositulot.csv")
 tulot = tulot[tulot["strategia"] == "molemmat"]
-tulot["netto"] = (tulot["tulo_eur"] - tulot["kuluminen_eur"]) / 1e6
-summa = tulot.groupby(["ajo", "skenaario"], as_index=False)["netto"].sum()
+tulot["markkinatulo"] = tulot["tulo_eur"] / 1e6
+summa = tulot.groupby(["ajo", "skenaario"], as_index=False)["markkinatulo"].sum()
 
 parametrit = pd.read_csv(TULOKSET / "ajojen_parametrit.csv")
 avaimet = [s for s in ["ajo", "skenaario"] if s in parametrit.columns]
@@ -35,17 +35,17 @@ muuttujat = [s for s in parametrit.select_dtypes("number").columns if s not in a
 rivit = []
 for skenaario, ryhma in data.groupby("skenaario"):
     for m in muuttujat:
-        x = ryhma[[m, "netto"]].dropna()
+        x = ryhma[[m, "markkinatulo"]].dropna()
         if x[m].nunique() < 10:
             continue
-        ala = x.loc[x[m] <= x[m].quantile(0.1), "netto"].mean()
-        yla = x.loc[x[m] >= x[m].quantile(0.9), "netto"].mean()
-        rho = x[m].rank().corr(x["netto"].rank())
+        ala = x.loc[x[m] <= x[m].quantile(0.1), "markkinatulo"].mean()
+        yla = x.loc[x[m] >= x[m].quantile(0.9), "markkinatulo"].mean()
+        rho = x[m].rank().corr(x["markkinatulo"].rank())
         rivit.append({"skenaario": skenaario, "muuttuja": m, "ala": ala, "yla": yla,
                       "vaikutus": abs(yla - ala), "rho": rho})
 
 tulos = pd.DataFrame(rivit).sort_values(["skenaario", "vaikutus"], ascending=[True, False])
-keskiarvot = data.groupby("skenaario")["netto"].mean()
+keskiarvot = data.groupby("skenaario")["markkinatulo"].mean()
 print(tulos.round(2).to_string(index=False))
 print("\nSkenaarioiden keskiarvot, M€")
 print(keskiarvot.round(2))
@@ -78,7 +78,7 @@ ax.barh(y, perus["ala"] - keski, left=keski, color="#9bb3d1", label="Parametri a
 ax.barh(y, perus["yla"] - keski, left=keski, color="#2f5d8a", label="Parametri ylimmässä 10 %:ssa")
 ax.axvline(keski, color="black", linewidth=1)
 ax.set_yticks(list(y), [NIMET.get(m, m) for m in perus["muuttuja"]])
-ax.set_xlabel("15 vuoden nettotulot, M€")
+ax.set_xlabel("15 vuoden markkinatulot, M€")
 ax.xaxis.set_major_formatter(pilkku)
 ax.spines[["top", "right"]].set_visible(False)
 ax.legend(frameon=False, loc="lower right")

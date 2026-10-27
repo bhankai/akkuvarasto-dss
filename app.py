@@ -111,9 +111,10 @@ for s in sorted(data[talous.SARAKE_STRATEGIA].unique()):
 st.dataframe(pd.DataFrame(rivit), hide_index=True)
 
 with st.expander("Oletukset ja rajaukset"):
-    st.markdown(
+        st.markdown(
         "- Perinteinen NPV olettaa, että ensimmäisen vuoden keskimääräinen tulotaso pysyy samana koko käyttöiän.\n"
+        "- Tulot perustuvat Fingridin ja ENTSO-E:n markkinadataan 1/2023–9/2026 ja 10 000 simulointikierrokseen.\n"
+        "- Kapasiteetin heikkeneminen pienentää tuloja vuosittain. Optimoinnin kulumiskustannusta ei vähennetä uudelleen.\n"
         "- Tulot ovat vakiohinnoin, ja diskonttokorko on reaalinen.\n"
-        "- Verot ja tuet on jätetty pois.\n"
-        "- Esimerkkidatan luvut ovat keksittyjä."
+        "- Verot ja tuet on jätetty pois."
     )

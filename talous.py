@@ -47,8 +47,7 @@ def lataa_tulot(polku, skenaario: str, strategia: str) -> pd.DataFrame:
     """Lukee tulostiedoston ja palauttaa taulukon: rivi = ajo, sarake = vuosi."""
     df = pd.read_csv(polku)
     rajattu = df[(df[SARAKE_SKENAARIO] == skenaario) & (df[SARAKE_STRATEGIA] == strategia)]
-    rajattu = rajattu.assign(netto=rajattu[SARAKE_TULO] - rajattu[SARAKE_KULUMINEN])
-    taulu = rajattu.pivot(index=SARAKE_AJO, columns=SARAKE_VUOSI, values="netto")
+    taulu = rajattu.pivot(index=SARAKE_AJO, columns=SARAKE_VUOSI, values=SARAKE_TULO)
     return taulu.sort_index().sort_index(axis=1)
 
 
