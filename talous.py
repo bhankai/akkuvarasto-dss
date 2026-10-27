@@ -17,6 +17,7 @@ SARAKE_SKENAARIO = "skenaario"
 SARAKE_STRATEGIA = "strategia"
 SARAKE_VUOSI = "vuosi"
 SARAKE_TULO = "tulo_eur"
+SARAKE_KULUMINEN = "kuluminen_eur"
 
 # Case: 10 MW / 20 MWh akku
 TEHO_KW = 10_000
@@ -46,7 +47,8 @@ def lataa_tulot(polku, skenaario: str, strategia: str) -> pd.DataFrame:
     """Lukee tulostiedoston ja palauttaa taulukon: rivi = ajo, sarake = vuosi."""
     df = pd.read_csv(polku)
     rajattu = df[(df[SARAKE_SKENAARIO] == skenaario) & (df[SARAKE_STRATEGIA] == strategia)]
-    taulu = rajattu.pivot(index=SARAKE_AJO, columns=SARAKE_VUOSI, values=SARAKE_TULO)
+    rajattu = rajattu.assign(netto=rajattu[SARAKE_TULO] - rajattu[SARAKE_KULUMINEN])
+    taulu = rajattu.pivot(index=SARAKE_AJO, columns=SARAKE_VUOSI, values="netto")
     return taulu.sort_index().sort_index(axis=1)
 
 
