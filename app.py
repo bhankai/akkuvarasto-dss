@@ -10,7 +10,7 @@ import streamlit as st
 
 import talous
 
-POLKU = Path(__file__).parent / "data" / "tulokset" / "esimerkki_vuositulot.csv"
+POLKU = Path(__file__).parent / "data" / "tulokset" / "vuositulot.csv"
 
 
 def meur(x: float) -> str:
@@ -40,7 +40,7 @@ strategiat = sorted(data[talous.SARAKE_STRATEGIA].unique())
 strategia = st.sidebar.selectbox(
     "Strategia",
     strategiat,
-    index=strategiat.index("paivan_paras") if "paivan_paras" in strategiat else 0,
+    index=strategiat.index("molemmat") if "molemmat" in strategiat else 0,
 )
 invest = st.sidebar.slider("Investointikustannus (€/kWh)", 100, 500, 250, 10)
 lisa = st.sidebar.slider("Rakennus ja verkkoliityntä (k€)", 0, 3000, 0, 50)
