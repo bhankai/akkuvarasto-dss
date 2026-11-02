@@ -118,7 +118,7 @@ palkit = (
     alt.Chart(h)
     .mark_bar()
     .encode(
-        y=alt.Y("Parametri:N", sort=list(h["Parametri"]), title=None),
+        y=alt.Y("Parametri:N", sort=list(h["Parametri"]), title=None, axis=alt.Axis(labelLimit=400)),
         x=alt.X("alin:Q", title="Odotettu NPV (M€)"),
         x2="ylin:Q",
         tooltip=["Parametri", alt.Tooltip("alin:Q", format=".2f"), alt.Tooltip("ylin:Q", format=".2f")],
