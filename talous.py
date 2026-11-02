@@ -6,7 +6,7 @@ ja laskee jokaiselle ajolle NPV:n.
 
 Tulostiedoston sarakkeet (sovittu): ajo, skenaario, strategia, vuosi, tulo_eur
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 import pandas as pd
@@ -85,3 +85,29 @@ def yhteenveto(npv, cvar_taso: float = 0.05) -> dict:
         "p95": float(np.quantile(npv, 0.95)),
         "cvar": float(npv[npv <= raja].mean()),   # huonoimman 5 % keskiarvo
     }
+
+# Herkkyysanalyysin vaihteluvälit
+HERKKYYSVALIT = {
+    "Investointikustannus (150–350 €/kWh)": ("investointi_eur_per_kwh", 150, 350),
+    "Diskonttokorko (4–10 %)": ("diskonttokorko", 0.04, 0.10),
+    "Käyttökustannus (5–20 €/kW/v)": ("kayttokustannus_eur_per_kw_vuosi", 5, 20),
+    "Heikkeneminen (1–4 %/v)": ("heikkeneminen", 0.01, 0.04),
+}
+
+
+def herkkyys(tulot, p: Parametrit) -> pd.DataFrame:
+    """Odotettu NPV, kun yhtä parametria vaihdetaan kerrallaan ja muut pidetään ennallaan."""
+    rivit = []
+    for nimi, (kentta, pieni, suuri) in HERKKYYSVALIT.items():
+        npv_pieni = laske_npv(tulot, replace(p, **{kentta: pieni})).mean()
+        npv_suuri = laske_npv(tulot, replace(p, **{kentta: suuri})).mean()
+        rivit.append(
+            {
+                "Parametri": nimi,
+                "alin": min(npv_pieni, npv_suuri) / 1e6,
+                "ylin": max(npv_pieni, npv_suuri) / 1e6,
+            }
+        )
+    df = pd.DataFrame(rivit)
+    df["vaikutus"] = df["ylin"] - df["alin"]
+    return df.sort_values("vaikutus", ascending=False).reset_index(drop=True)
