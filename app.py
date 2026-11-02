@@ -5,6 +5,7 @@ Aja: streamlit run app.py
 from pathlib import Path
 
 import numpy as np
+import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -109,6 +110,26 @@ for s in sorted(data[talous.SARAKE_STRATEGIA].unique()):
         }
     )
 st.dataframe(pd.DataFrame(rivit), hide_index=True)
+
+st.subheader("Herkkyys: mitkä oletukset vaikuttavat NPV:hen eniten")
+h = talous.herkkyys(tulot.to_numpy(), p)
+perus_npv = y["odotusarvo"] / 1e6
+palkit = (
+    alt.Chart(h)
+    .mark_bar()
+    .encode(
+        y=alt.Y("Parametri:N", sort=list(h["Parametri"]), title=None),
+        x=alt.X("alin:Q", title="Odotettu NPV (M€)"),
+        x2="ylin:Q",
+        tooltip=["Parametri", alt.Tooltip("alin:Q", format=".2f"), alt.Tooltip("ylin:Q", format=".2f")],
+    )
+)
+viiva = alt.Chart(pd.DataFrame({"x": [perus_npv]})).mark_rule(color="red").encode(x="x:Q")
+st.altair_chart(palkit + viiva, use_container_width=True)
+st.caption(
+    "Palkki näyttää odotetun NPV:n vaihteluvälin, kun yhtä oletusta muutetaan ja muut pidetään sivupalkin arvoissa. "
+    "Punainen viiva on nykyinen odotettu NPV."
+)
 
 with st.expander("Oletukset ja rajaukset"):
         st.markdown(
