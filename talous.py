@@ -89,9 +89,9 @@ def yhteenveto(npv, cvar_taso: float = 0.05) -> dict:
 # Herkkyysanalyysin vaihteluvälit
 HERKKYYSVALIT = {
     "Investointikustannus (150–350 €/kWh)": ("investointi_eur_per_kwh", 150, 350),
-    "Diskonttokorko (4–10 %)": ("diskonttokorko", 0.04, 0.10),
-    "Käyttökustannus (5–20 €/kW/v)": ("kayttokustannus_eur_per_kw_vuosi", 5, 20),
-    "Heikkeneminen (1–4 %/v)": ("heikkeneminen", 0.01, 0.04),
+    "Diskonttokorko (4–12 %)": ("diskonttokorko", 0.04, 0.12),
+    "Käyttökustannus (5–15 €/kW/v)": ("kayttokustannus_eur_per_kw_vuosi", 5, 15),
+    "Heikkeneminen (1–3 %/v)": ("heikkeneminen", 0.01, 0.03),
 }
 
 
