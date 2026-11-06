@@ -1,0 +1,6 @@
+nimi,arvo,yksikko,pienin,perus,suurin,lahde,vastuu
+investointi,250,€/kWh,150,250,350,"Suomalaiset 2 h hankkeet: Merus Power/Exilion 30 MW/66 MWh noin 17 M€ (258 €/kWh) ja 20 MW/41 MWh yli 8 M€ (yli 195 €/kWh); BNEF 2025: Euroopan turnkey 177 $/kWh (ei EPC:tä eikä liityntää); Ember 2025: asennus ja liityntä noin 50 $/kWh",Theo
+diskonttokorko,0.07,osuus/v (reaalinen),0.04,0.07,0.12,"Ember 2025: 7 % konservatiivinen yläraja sopimusprojekteille ja 5–7 % matalan riskin projekteille; EY 2014 Energiavirastolle: sääntelyn alaisen sähköverkkotoiminnan reaalinen WACC ennen veroja 4,0–5,6 %",Theo
+kayttokustannus,10,€/kW/v,5,10,15,"Ember 2025: 2 % investoinnista vuodessa (noin 10 €/kW/v); PNNL 2022: noin 4,59 $/kW/v; NREL ATB: 4 % investoinnista (sisältää kapasiteetin lisäyksen)",Theo
+heikkeneminen,0.02,osuus/v,0.01,0.02,0.03,"Ember 2025: enintään 2 %/v; Mirzaei Alavijeh ym. 2025: 1,7 %/v monen FCR-markkinan käytössä",Theo
+kayttoika,15,vuotta,,15,,"NREL ATB: 15 vuotta (julkaistujen arvojen alapää)",Theo
