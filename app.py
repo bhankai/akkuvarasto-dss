@@ -126,7 +126,7 @@ palkit = (
     )
 )
 viiva = alt.Chart(pd.DataFrame({"x": [perus_npv]})).mark_rule(color="red").encode(x="x:Q")
-st.altair_chart(palkit + viiva, use_container_width=True)
+st.altair_chart(palkit + viiva, width="stretch")
 st.caption(
     "Palkki näyttää odotetun NPV:n vaihteluvälin, kun yhtä oletusta muutetaan ja muut pidetään sivupalkin arvoissa. "
     "Punainen viiva on nykyinen odotettu NPV."
