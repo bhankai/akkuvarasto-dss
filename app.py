@@ -65,11 +65,12 @@ y = talous.yhteenveto(npv)
 perinteinen = talous.deterministinen_npv(tulot.to_numpy(), p)
 
 # --- Tulokset ---
-a, b, c, d = st.columns(4)
+a, b, c, d, e = st.columns(5)
 a.metric("Perinteinen NPV (yksi oletus)", meur(perinteinen))
 b.metric("Simuloitu NPV, odotusarvo", meur(y["odotusarvo"]))
 c.metric("Tappion todennäköisyys", f"{y['tappion_todennakoisyys'] * 100:.0f} %")
 d.metric("Huonoin 5 % keskimäärin (CVaR)", meur(y["cvar"]))
+e.metric("Tiedon arvo (EVPI)", meur(y["evpi"]), help="Paljonko enemmän investoinnista saisi keskimäärin, jos tietäisit etukäteen, mikä tulevaisuus toteutuu, ja investoisit vain hyvissä tapauksissa.",)
 
 st.subheader("Suositus")
 tn = y["tappion_todennakoisyys"] * 100
