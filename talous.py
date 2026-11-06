@@ -84,6 +84,7 @@ def yhteenveto(npv, cvar_taso: float = 0.05) -> dict:
         "p5": float(np.quantile(npv, 0.05)),
         "p95": float(np.quantile(npv, 0.95)),
         "cvar": float(npv[npv <= raja].mean()),   # huonoimman 5 % keskiarvo
+        "evpi": float(np.maximum(npv, 0).mean() - max(npv.mean(), 0)),
     }
 
 # Herkkyysanalyysin vaihteluvälit
