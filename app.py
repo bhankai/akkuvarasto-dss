@@ -133,10 +133,12 @@ st.caption(
 )
 
 with st.expander("Oletukset ja rajaukset"):
-        st.markdown(
+    st.markdown(
         "- Perinteinen NPV olettaa, että ensimmäisen vuoden keskimääräinen tulotaso pysyy samana koko käyttöiän.\n"
         "- Tulot perustuvat Fingridin ja ENTSO-E:n markkinadataan 1/2023–9/2026 ja 10 000 simulointikierrokseen.\n"
-        "- Kapasiteetin heikkeneminen pienentää tuloja vuosittain. Optimoinnin kulumiskustannusta ei vähennetä uudelleen.\n"
-        "- Tulot ovat vakiohinnoin, ja diskonttokorko on reaalinen.\n"
-        "- Verot ja tuet on jätetty pois."
+        "- Tulot ovat ennen kapasiteetin heikkenemistä. Talousmalli vähentää heikkenemisen (perusarvo 2 %/v), ja optimoinnin kulumiskustannus on jo vähennetty tuloista.\n"
+        "- Investointikustannus (perusarvo 250 €/kWh) on kaiken sisältävä hinta, joten rakennus ja verkkoliityntä -liuku on oletuksena nolla.\n"
+        "- Tulot ovat vakiohinnoin, ja diskonttokorko on reaalinen (perusarvo 7 %). Tulojen epävarmuus mallinnetaan simuloinnilla, joten korkoon ei lisätä erillistä riskipreemiota.\n"
+        "- Verot ja tuet on jätetty pois.\n"
+        "- Parametrien lähteet ja vaihteluvälit: data/parametrit.csv."
     )
