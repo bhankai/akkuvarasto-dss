@@ -17,6 +17,7 @@ class Akku:
     kuluminen_eur_mwh: float = 5.0
     reservi_max_mw: float = 10.0
     reservin_kesto_h: float = 1 / 3
+    tehovara: float = 0.2
     spot_kaytossa: bool = True
     reservit_kaytossa: bool = True
 
@@ -54,8 +55,8 @@ def optimoi_paiva(spot, fcrd_ylos, fcrd_alas, akku: Akku):
     malli += varaus[len(spot)] == akku.alkuvaraus * kapasiteetti
     for t in tunnit:
         malli += varaus[t + 1] == varaus[t] + eta * lataus[t] - purku[t] / eta
-        malli += purku[t] + ylos[t] <= teho
-        malli += lataus[t] + alas[t] <= teho
+        malli += purku[t] + ylos[t] + akku.tehovara * alas[t] <= teho
+        malli += lataus[t] + alas[t] + akku.tehovara * ylos[t] <= teho
         malli += lataus[t] + purku[t] <= teho
         malli += varaus[t + 1] >= ylos[t] * akku.reservin_kesto_h
         malli += varaus[t + 1] <= kapasiteetti - alas[t] * akku.reservin_kesto_h

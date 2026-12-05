@@ -33,8 +33,8 @@ def tarkista(ajo, akku):
     return {
         "varaus_rajoissa": ((loppu < -t) | (loppu > kapasiteetti + t)).sum(),
         "energiatase": (np.abs(loppu - alussa - eta * lataus + purku / eta) > t).sum(),
-        "teho_ylos": (purku + ylos > akku.teho_mw + t).sum(),
-        "teho_alas": (lataus + alas > akku.teho_mw + t).sum(),
+        "teho_ylos": (purku + ylos + akku.tehovara * alas > akku.teho_mw + t).sum(),
+        "teho_alas": (lataus + alas + akku.tehovara * ylos > akku.teho_mw + t).sum(),
         "energiavara_ylos": (np.minimum(alussa, loppu) < ylos * kesto - t).sum(),
         "energiavara_alas": (np.maximum(alussa, loppu) > kapasiteetti - alas * kesto + t).sum(),
         "loppuvaraus": int(abs(loppu[-1] - alku) > t),
