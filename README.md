@@ -13,7 +13,7 @@ Tekijät: Aleksi Leskijärvi, Théo Olivès, Kailash Bhandari
     pip install -r requirements.txt
 
 Datan hakuun tarvitaan ENTSO-E:n ja Fingridin API-avaimet.
-Tallenna ne juurikansion .env-tiedostoon (TARKISTA muuttujien nimet).
+API avaimet on tallennettu juurikansion .env-tiedostoon sisään, eikä niitä ole julkaistu GitHubiin.
 
 ## Käyttö
 
