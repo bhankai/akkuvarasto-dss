@@ -17,7 +17,7 @@ API avaimet on tallennettu juurikansion .env-tiedostoon sisään, eikä niitä o
 
 ## Käyttö
 
-Laskenta ajetaan src-kansiossa tässä järjestyksessä (TARKISTA):
+Laskenta ajetaan src-kansiossa tässä järjestyksessä:
 
     python fetch_data.py
     python run_historical.py
